@@ -1,0 +1,22 @@
+{
+  "name": "aerotrain-android",
+  "private": true,
+  "version": "0.2.0",
+  "description": "AeroTrain 航空英語實訓：Android App（Capacitor）",
+  "scripts": {
+    "web": "bash scripts/build-web.sh",
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "apk": "cd android && ./gradlew assembleDebug"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}

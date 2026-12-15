@@ -1,0 +1,8 @@
+{
+  "appId": "com.aerotrain.english",
+  "appName": "AeroTrain 航空英語",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AeroTrain 航空英語</string>
+    <string name="title_activity_main">AeroTrain 航空英語</string>
+    <string name="package_name">com.aerotrain.english</string>
+    <string name="custom_url_scheme">com.aerotrain.english</string>
+</resources>

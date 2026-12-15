@@ -1,0 +1,30 @@
+name: Android
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      # www/ 已提交在倉庫中（由 scripts/build-web.sh 從 aerotrain-web 生成），這裡只同步進原生工程
+      - run: npx cap sync android
+      - name: 打包調試版 APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aerotrain-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
