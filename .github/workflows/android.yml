@@ -17,7 +17,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # GitHub 的 Ubuntu 運行器已預裝 Android SDK（ANDROID_HOME），無需再安裝
       - run: npm ci
       # www/ 已提交在倉庫中（由 scripts/build-web.sh 從 aerotrain-web 生成），這裡只同步進原生工程
       - run: npx cap sync android
